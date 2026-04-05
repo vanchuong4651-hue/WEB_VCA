@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - VCA - VanChuongAuto</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 60px 0 80px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .contact-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #f4f6f9;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .contact-hero h2 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-hero p {
+            opacity: 0.7;
+            font-size: 1rem;
+        }
+
+        .contact-body {
+            background: #f4f6f9;
+            padding-bottom: 60px;
+        }
+
+        .contact-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-top: -30px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .contact-info-section {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            padding: 40px 30px;
+            color: #1a1a2e;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-info-section h5 {
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .contact-info-item .icon-circle {
+            width: 42px;
+            height: 42px;
+            background: rgba(26, 26, 46, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item .icon-circle i {
+            font-size: 1rem;
+            color: #1a1a2e;
+        }
+
+        .contact-info-item .icon-circle.zalo-badge {
+            font-weight: 800;
+            font-style: italic;
+            font-size: 0.65rem;
+            font-family: Arial, sans-serif;
+            color: #1a1a2e;
+        }
+
+        .contact-info-item h6 {
+            font-weight: 700;
+            margin-bottom: 2px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info-item p {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .contact-social a {
+            width: 38px;
+            height: 38px;
+            background: rgba(26, 26, 46, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-social a:hover {
+            background: #1a1a2e;
+            color: #ffc107;
+            transform: translateY(-3px);
+        }
+
+        .contact-social a.zalo-icon {
+            font-weight: 800;
+            font-style: italic;
+            font-size: 0.8rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .zalo-footer {
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1rem !important;
+            font-family: Arial, sans-serif;
+        }
+
+        .contact-form-section {
+            padding: 40px 35px;
+        }
+
+        .contact-form-section h5 {
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+
+        .contact-form-section .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .input-group-custom i.input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            z-index: 2;
+        }
+
+        .input-group-custom i.input-icon.textarea-icon {
+            top: 16px;
+            transform: none;
+        }
+
+        .input-group-custom input,
+        .input-group-custom select {
+            padding-left: 42px;
+            height: 48px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 0.93rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-group-custom input:focus,
+        .input-group-custom select:focus {
+            border-color: #ffc107;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.12);
+            outline: none;
+        }
+
+        .input-group-custom input:focus ~ i.input-icon,
+        .input-group-custom select:focus ~ i.input-icon {
+            color: #ffc107;
+        }
+
+        .input-group-custom textarea {
+            padding-left: 42px;
+            padding-top: 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 0.93rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            resize: none;
+        }
+
+        .input-group-custom textarea:focus {
+            border-color: #ffc107;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.12);
+            outline: none;
+        }
+
+        .btn-contact {
+            height: 50px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: none;
+            color: #ffc107;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 26, 46, 0.3);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 26, 46, 0.4);
+            background: linear-gradient(135deg, #16213e, #0f0f0f);
+            color: #ffc107;
+        }
+
+        .error-msg {
+            font-size: 0.78rem;
+            margin-top: 5px;
+            padding-left: 5px;
+        }
+
+        .map-section {
+            margin-top: 40px;
+        }
+
+        .map-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-card .map-header {
+            padding: 25px 30px 0;
+        }
+
+        .map-card .map-header h5 {
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .map-card .map-header p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .map-card iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero {
+                padding: 40px 0 60px;
+            }
+
+            .contact-hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .contact-info-section {
+                padding: 30px 20px;
+            }
+
+            .contact-form-section {
+                padding: 30px 20px;
+            }
+
+            .map-card iframe {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-wrapper">
+                    <span class="brand-main"><i class="fa-solid fa-car-side me-2"></i>VCA</span>
+                    <span class="brand-slogan">VanChuongAuto</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <ul class="navbar-nav" id="guest-nav">
+                    <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                </ul>
+                <ul class="navbar-nav align-items-center" id="user-nav" style="display: none;">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user"></i> Chào, <span id="nav-username">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html">Hồ sơ của tôi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="nav-logout-btn">Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link btn btn-warning text-dark ms-2 fw-bold cart-float-btn" href="javascript:void(0);" id="open-cart-sidebar-btn"><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng <span class="cart-count">0</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h2><i class="fa-solid fa-envelope me-2"></i>Liên Hệ Với Chúng Tôi</h2>
+            <p>Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn</p>
+        </div>
+    </section>
+
+    <section class="contact-body">
+        <div class="container">
+            <div class="contact-card">
+                <div class="row g-0">
+                    
+                    <div class="col-md-5">
+                        <div class="contact-info-section">
+                            <h5><i class="fa-solid fa-headset me-2"></i>Thông Tin</h5>
+                            
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <h6>Địa chỉ</h6>
+                                    <p>Công viên phần mềm Quang Trung, Đường Tô Ký, Q.12, TP.HCM</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <h6>Hotline</h6>
+                                    <p>1900.8386</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="icon-circle zalo-badge">
+                                    <span>Zalo</span>
+                                </div>
+                                <div>
+                                    <h6>Zalo</h6>
+                                    <p>0933.946.642 (Văn Chương)</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <h6>Email</h6>
+                                    <p>contact@vca-auto.vn</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <h6>Giờ làm việc</h6>
+                                    <p>T2 - T7: 8:00 - 18:00</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-social">
+                                <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="https://www.youtube.com/" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                <a href="https://www.tiktok.com/" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                                <a href="https://zalo.me/0933946642" target="_blank" title="Zalo" class="zalo-icon">Zalo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="contact-form-section">
+                            <h5>Gửi Tin Nhắn</h5>
+                            <p class="subtitle">Điền thông tin bên dưới, chúng tôi sẽ phản hồi sớm nhất</p>
+                            
+                            <form id="contactForm">
+                                <div class="input-group-custom">
+                                    <input type="text" class="form-control" id="contactName" placeholder="Họ và tên">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <div class="text-danger error-msg" id="contactNameError" style="display: none;"></div>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <input type="tel" class="form-control" id="contactPhone" placeholder="Số điện thoại">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                    <div class="text-danger error-msg" id="contactPhoneError" style="display: none;"></div>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <select class="form-select" id="contactSubject">
+                                        <option value="">Chọn chủ đề...</option>
+                                        <option value="1">Tư vấn mua xe</option>
+                                        <option value="2">Bảo dưỡng, sửa chữa</option>
+                                        <option value="3">Góp ý, khiếu nại</option>
+                                    </select>
+                                    <i class="fa-solid fa-tag input-icon"></i>
+                                    <div class="text-danger error-msg" id="contactSubjectError" style="display: none;"></div>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <textarea class="form-control" id="contactMessage" rows="4" placeholder="Nội dung tin nhắn..."></textarea>
+                                    <i class="fa-solid fa-comment-dots input-icon textarea-icon"></i>
+                                    <div class="text-danger error-msg" id="contactMessageError" style="display: none;"></div>
+                                </div>
+
+                                <button type="submit" class="btn btn-contact w-100 mt-2">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>Gửi Tin Nhắn
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="map-section">
+                <div class="map-card">
+                    <div class="map-header">
+                        <h5><i class="fa-solid fa-map-location-dot text-warning me-2"></i>Vị Trí Showroom</h5>
+                        <p>Công viên phần mềm Quang Trung, P.Tân Chánh Hiệp, Q.12, TP.HCM</p>
+                    </div>
+                    <iframe src="https://maps.google.com/maps?q=C%C3%B4ng+vi%C3%AAn+ph%E1%BA%A7n+m%E1%BB%81m+Quang+Trung,+%C4%90%C6%B0%E1%BB%9Dng+T%C3%B4+K%C3%BD,+Qu%E1%BA%ADn+12,+TP.HCM&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 mt-0">
+        <div class="container text-center">
+            <h5 class="fw-bold text-warning mb-3"><i class="fa-solid fa-car-side"></i> Showroom VCA - VanChuongAuto</h5>
+            <p><i class="fa-solid fa-location-dot"></i> Công viên phần mềm Quang Trung, Đường Tô Ký, Q.12, TP.HCM</p>
+            <p><i class="fa-solid fa-phone"></i> Hotline: 1900.8386</p>
+            <div class="fs-4 mt-3">
+                <a href="https://www.facebook.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.youtube.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://zalo.me/0933946642" target="_blank" class="text-white zalo-footer">Zalo</a>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="mb-0 text-secondary">&copy; 2024 VCA - VanChuongAuto. Bản quyền thuộc về sinh viên BTEC.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng (<span class="cart-count">0</span>)</h5>
+            <button class="btn-close btn-close-white" id="close-cart-sidebar" aria-label="Close"></button>
+        </div>
+        <div class="cart-sidebar-body" id="cart-sidebar-items">
+            <div class="text-center p-4 text-muted" id="cart-sidebar-empty">
+                <i class="fa-solid fa-cart-shopping fa-3x mb-3"></i>
+                <p>Giỏ hàng trống</p>
+            </div>
+        </div>
+        <div class="cart-sidebar-footer" id="cart-sidebar-footer" style="display: none;">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Tạm tính:</span>
+                <span class="fw-semibold" id="cart-sidebar-subtotal">0 VNĐ</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="fw-bold">Tổng cộng:</span>
+                <span class="fw-bold text-danger" id="cart-sidebar-total">0 VNĐ</span>
+            </div>
+            <button class="btn btn-warning w-100 fw-bold mb-2" id="cart-sidebar-checkout-btn">
+                <i class="fa-solid fa-credit-card me-2"></i>Thanh toán
+            </button>
+            <a href="cart.html" class="btn btn-outline-dark w-100 fw-bold">
+                <i class="fa-solid fa-eye me-2"></i>Xem giỏ hàng
+            </a>
+        </div>
+    </div>
+    <div id="cart-sidebar-overlay" class="cart-sidebar-overlay"></div>
+</body>
+</html>

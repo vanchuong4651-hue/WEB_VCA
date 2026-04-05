@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - VCA - VanChuongAuto</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .login-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-hero {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.9), rgba(255, 152, 0, 0.9)),
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=800') center/cover;
+            padding: 50px 30px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100%;
+        }
+
+        .login-hero i.hero-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: floatCar 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-hero h2 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .login-hero p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 280px;
+        }
+
+        .login-hero .features {
+            list-style: none;
+            padding: 0;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .login-hero .features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .login-hero .features li i {
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .login-form-section {
+            padding: 40px 35px;
+        }
+
+        .login-form-section h3 {
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+
+        .login-form-section .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group-custom i.input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            z-index: 2;
+        }
+
+        .input-group-custom input {
+            padding-left: 42px;
+            height: 50px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-group-custom input:focus {
+            border-color: #ffc107;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.15);
+            outline: none;
+        }
+
+        .input-group-custom input:focus ~ i.input-icon {
+            color: #ffc107;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .password-input-wrapper input {
+            padding-right: 45px;
+        }
+
+        .password-input-wrapper .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 2;
+            transition: color 0.3s ease;
+            padding: 0;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .password-input-wrapper .toggle-password:hover {
+            color: #ffc107;
+        }
+
+        .btn-login {
+            height: 52px;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            border: none;
+            color: #000;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.5);
+            background: linear-gradient(135deg, #ffca28, #ffa726);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8e8e8;
+        }
+
+        .divider span {
+            padding: 0 15px;
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        .register-link {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: #ff9800;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: #ffc107;
+        }
+
+        .error-msg {
+            font-size: 0.78rem;
+            margin-top: 5px;
+            padding-left: 5px;
+        }
+
+        .close-card-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            background: #1a1a2e;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffc107;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .close-card-btn:hover {
+            background: #dc3545;
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .close-card-btn:hover {
+            background: #dc3545;
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 768px) {
+            .login-hero {
+                padding: 30px 20px;
+                min-height: auto;
+            }
+
+            .login-hero i.hero-icon {
+                font-size: 3rem;
+            }
+
+            .login-hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .login-form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-page">
+        <div class="container login-container">
+            <div class="login-card" style="position: relative;">
+                <button class="close-card-btn" onclick="goBack()" title="Đóng"><i class="fa-solid fa-times"></i></button>
+                <div class="row g-0">
+                    
+                    <div class="col-md-5 d-none d-md-block">
+                        <div class="login-hero">
+                            <i class="fa-solid fa-key hero-icon"></i>
+                            <h2>Đăng Nhập VCA</h2>
+                            <p>Truy cập tài khoản để quản lý đơn hàng và nhận ưu đãi đặc biệt.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-shield-halved"></i> Bảo mật thông tin tuyệt đối</li>
+                                <li><i class="fa-solid fa-clock"></i> Đăng nhập nhanh chóng</li>
+                                <li><i class="fa-solid fa-gift"></i> Nhận ưu đãi thành viên VIP</li>
+                                <li><i class="fa-solid fa-headset"></i> Hỗ trợ khách hàng 24/7</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="login-form-section">
+                            <h3>Chào Mừng Trở Lại!</h3>
+                            <p class="subtitle">Nhập thông tin để đăng nhập</p>
+                            
+                            <form id="loginForm">
+                                <div class="input-group-custom">
+                                    <input type="tel" class="form-control" id="phone" placeholder="Số điện thoại">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                    <div class="text-danger error-msg" id="phoneError" style="display: none;"></div>
+                                </div>
+
+                                <div class="input-group-custom">
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-control" id="password" placeholder="Mật khẩu">
+                                        <i class="fa-solid fa-lock input-icon"></i>
+                                        <button type="button" class="toggle-password" data-target="password"><i class="fa-solid fa-eye"></i></button>
+                                    </div>
+                                    <div class="text-danger error-msg" id="passwordError" style="display: none;"></div>
+                                </div>
+
+                                <button type="submit" class="btn btn-login w-100 mt-2">
+                                    <i class="fa-solid fa-right-to-bracket me-2"></i>Đăng Nhập
+                                </button>
+                            </form>
+                            
+                            <div class="divider"><span>HOẶC</span></div>
+                            
+                            <div class="register-link">
+                                Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        function goBack() {
+            if (document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

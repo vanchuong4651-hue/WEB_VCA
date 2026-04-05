@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - VCA - VanChuongAuto</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .checkout-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 50px 0 70px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .checkout-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: #f4f6f9;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .checkout-hero h2 {
+            font-weight: 800;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .checkout-hero p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .checkout-body {
+            background: #f4f6f9;
+            padding-bottom: 60px;
+        }
+
+        .checkout-form-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-top: -20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .checkout-form-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 18px 25px;
+            color: #fff;
+        }
+
+        .checkout-form-header h5 {
+            font-weight: 800;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .checkout-form-body {
+            padding: 30px 25px;
+        }
+
+        .checkout-info-row {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkout-info-row i {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-size: 0.85rem;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .checkout-info-row .info-label {
+            font-size: 0.72rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .checkout-info-row .info-value {
+            font-weight: 700;
+            color: #1a1a2e;
+            font-size: 0.92rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #ffc107;
+            background: #fffdf5;
+        }
+
+        .payment-option.active {
+            border-color: #ffc107;
+            background: #fffdf5;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.15);
+        }
+
+        .payment-option input[type="radio"] {
+            display: none;
+        }
+
+        .payment-option .payment-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option.active .payment-radio {
+            border-color: #ffc107;
+            background: #ffc107;
+        }
+
+        .payment-option.active .payment-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #1a1a2e;
+            border-radius: 50%;
+        }
+
+        .payment-option .payment-icon {
+            width: 42px;
+            height: 42px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            font-size: 1.2rem;
+            color: #555;
+            flex-shrink: 0;
+        }
+
+        .payment-option.active .payment-icon {
+            background: #ffc107;
+            color: #1a1a2e;
+        }
+
+        .payment-option .payment-label h6 {
+            font-weight: 700;
+            margin: 0;
+            font-size: 0.92rem;
+            color: #1a1a2e;
+        }
+
+        .payment-option .payment-label p {
+            margin: 0;
+            font-size: 0.78rem;
+            color: #888;
+        }
+
+        .terms-check {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 18px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .terms-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            margin-top: 2px;
+            accent-color: #ffc107;
+        }
+
+        .terms-check label {
+            font-size: 0.88rem;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .btn-confirm-order {
+            height: 54px;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            border: none;
+            color: #1a1a2e;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .btn-confirm-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.5);
+        }
+
+        .checkout-summary-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-top: -20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .checkout-summary-header {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            padding: 18px 25px;
+            color: #1a1a2e;
+        }
+
+        .checkout-summary-header h5 {
+            font-weight: 800;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .checkout-summary-body {
+            padding: 25px;
+        }
+
+        .checkout-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .checkout-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkout-item img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .checkout-item .item-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #1a1a2e;
+            margin-bottom: 2px;
+        }
+
+        .checkout-item .item-qty {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .checkout-item .item-total {
+            margin-left: auto;
+            font-weight: 800;
+            color: #dc3545;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.92rem;
+        }
+
+        .summary-row .label {
+            color: #888;
+        }
+
+        .summary-row .value {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #f0f0f0;
+            padding-top: 15px;
+            margin-top: 5px;
+        }
+
+        .summary-row.total .label {
+            color: #1a1a2e;
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .summary-row.total .value {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #dc3545;
+        }
+
+        .btn-back-cart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 46px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border: 2px solid #e8e8e8;
+            color: #555;
+            background: #fff;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .btn-back-cart:hover {
+            border-color: #1a1a2e;
+            color: #1a1a2e;
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-hero {
+                padding: 35px 0 55px;
+            }
+
+            .checkout-hero h2 {
+                font-size: 1.3rem;
+            }
+
+            .checkout-form-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-wrapper">
+                    <span class="brand-main"><i class="fa-solid fa-car-side me-2"></i>VCA</span>
+                    <span class="brand-slogan">VanChuongAuto</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+                </ul>
+                <ul class="navbar-nav" id="guest-nav">
+                    <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-warning text-dark ms-2 fw-bold cart-float-btn" href="javascript:void(0);" id="open-cart-sidebar-btn">
+                            <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav align-items-center" id="user-nav" style="display: none;">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user"></i> Chào, <span id="nav-username">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html">Hồ sơ của tôi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="nav-logout-btn">Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link btn btn-warning text-dark ms-2 fw-bold cart-float-btn" href="javascript:void(0);" id="open-cart-sidebar-btn"><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng <span class="cart-count">0</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="checkout-hero">
+        <div class="container">
+            <h2><i class="fa-solid fa-credit-card me-2"></i>Thanh Toán Đơn Hàng</h2>
+            <p>Xác nhận thông tin và hoàn tất đặt xe</p>
+        </div>
+    </section>
+
+    <section class="checkout-body">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7 col-md-12">
+                    <div class="checkout-form-card">
+                        <div class="checkout-form-header">
+                            <h5><i class="fa-solid fa-truck-fast me-2"></i>Thông tin giao hàng</h5>
+                        </div>
+                        <div class="checkout-form-body">
+                            <form id="checkoutForm">
+                                <div class="checkout-info-row">
+                                    <i class="fa-solid fa-user"></i>
+                                    <div>
+                                        <div class="info-label">Họ và Tên</div>
+                                        <div class="info-value" id="checkoutName"></div>
+                                    </div>
+                                </div>
+                                <div class="checkout-info-row">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <div>
+                                        <div class="info-label">Số điện thoại</div>
+                                        <div class="info-value" id="checkoutPhone"></div>
+                                    </div>
+                                </div>
+                                <div class="checkout-info-row">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <div>
+                                        <div class="info-label">Email</div>
+                                        <div class="info-value" id="checkoutEmail"></div>
+                                    </div>
+                                </div>
+                                <div class="checkout-info-row">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div>
+                                        <div class="info-label">Địa chỉ nhận xe</div>
+                                        <div class="info-value" id="checkoutAddress"></div>
+                                    </div>
+                                </div>
+
+                                <h6 class="fw-bold mt-4 mb-3"><i class="fa-solid fa-wallet me-2 text-warning"></i>Phương thức thanh toán</h6>
+                                
+                                <label class="payment-option active" id="opt-cash">
+                                    <input type="radio" name="paymentMethod" value="cash" checked>
+                                    <div class="payment-radio"></div>
+                                    <div class="payment-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                                    <div class="payment-label">
+                                        <h6>Thanh toán khi nhận xe</h6>
+                                        <p>Nhận xe và thanh toán trực tiếp tại showroom</p>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option" id="opt-bank">
+                                    <input type="radio" name="paymentMethod" value="bank">
+                                    <div class="payment-radio"></div>
+                                    <div class="payment-icon"><i class="fa-solid fa-building-columns"></i></div>
+                                    <div class="payment-label">
+                                        <h6>Chuyển khoản ngân hàng</h6>
+                                        <p>Chuyển khoản trước khi nhận xe</p>
+                                    </div>
+                                </label>
+
+                                <div class="terms-check">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <label for="agreeTerms">Tôi đồng ý với <a href="#" class="text-warning fw-bold">điều khoản dịch vụ</a> của VCA - VanChuongAuto</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-confirm-order">
+                                    <i class="fa-solid fa-check-circle me-2"></i>Xác Nhận Đặt Hàng
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-12">
+                    <div class="checkout-summary-card">
+                        <div class="checkout-summary-header">
+                            <h5><i class="fa-solid fa-receipt me-2"></i>Đơn hàng của bạn</h5>
+                        </div>
+                        <div class="checkout-summary-body">
+                            <div id="checkout-items-container"></div>
+
+                            <div class="summary-row mt-3">
+                                <span class="label">Tạm tính:</span>
+                                <span class="value" id="checkout-subtotal">0 VNĐ</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="label">Thuế VAT (10%):</span>
+                                <span class="value" id="checkout-tax">0 VNĐ</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="label">Phí giao xe:</span>
+                                <span class="value text-success fw-bold">Miễn phí</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span class="label">Tổng cộng:</span>
+                                <span class="value" id="checkout-total">0 VNĐ</span>
+                            </div>
+
+                            <a href="cart.html" class="btn-back-cart">
+                                <i class="fa-solid fa-arrow-left me-2"></i>Quay lại giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 mt-0">
+        <div class="container text-center">
+            <h5 class="fw-bold text-warning mb-3"><i class="fa-solid fa-car-side"></i> Showroom VCA - VanChuongAuto</h5>
+            <p><i class="fa-solid fa-location-dot"></i> Công viên phần mềm Quang Trung, Đường Tô Ký, Q.12, TP.HCM</p>
+            <p><i class="fa-solid fa-phone"></i> Hotline: 1900.8386</p>
+            <div class="fs-4 mt-3">
+                <a href="https://www.facebook.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.youtube.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/" target="_blank" class="text-white me-3"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://zalo.me/0933946642" target="_blank" class="text-white zalo-footer">Zalo</a>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="mb-0 text-secondary">&copy; 2024 VCA - VanChuongAuto. Bản quyền thuộc về sinh viên BTEC.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng <span class="cart-count">0</span></h5>
+            <button class="btn-close btn-close-white" id="close-cart-sidebar" aria-label="Close"></button>
+        </div>
+        <div class="cart-sidebar-body" id="cart-sidebar-items">
+            <div class="text-center p-4 text-muted" id="cart-sidebar-empty">
+                <i class="fa-solid fa-cart-shopping fa-3x mb-3"></i>
+                <p>Giỏ hàng trống</p>
+            </div>
+        </div>
+        <div class="cart-sidebar-footer" id="cart-sidebar-footer" style="display: none;">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Tạm tính:</span>
+                <span class="fw-semibold" id="cart-sidebar-subtotal">0 VNĐ</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="fw-bold">Tổng cộng:</span>
+                <span class="fw-bold text-danger" id="cart-sidebar-total">0 VNĐ</span>
+            </div>
+            <button class="btn btn-warning w-100 fw-bold mb-2" id="cart-sidebar-checkout-btn">
+                <i class="fa-solid fa-credit-card me-2"></i>Thanh toán
+            </button>
+            <a href="cart.html" class="btn btn-outline-dark w-100 fw-bold">
+                <i class="fa-solid fa-eye me-2"></i>Xem giỏ hàng
+            </a>
+        </div>
+    </div>
+    <div id="cart-sidebar-overlay" class="cart-sidebar-overlay"></div>
+
+    <script>
+        document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+    </script>
+</body>
+</html>

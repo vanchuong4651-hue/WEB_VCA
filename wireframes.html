@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframes - VCA VanChuongAuto</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #e8e8e8; padding: 20px; }
+        .wireframe-page {
+            background: #fff;
+            border: 2px solid #333;
+            margin: 40px auto;
+            max-width: 1100px;
+            position: relative;
+        }
+        .wireframe-label {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .wf-navbar {
+            background: #2c2c2c;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            height: 50px;
+        }
+        .wf-navbar .logo { font-weight: bold; font-size: 16px; }
+        .wf-navbar .nav-links { display: flex; gap: 20px; font-size: 13px; }
+        .wf-navbar .nav-links span { opacity: 0.7; }
+        .wf-navbar .nav-links span.active { opacity: 1; border-bottom: 2px solid #ffc107; }
+        .wf-navbar .nav-right { display: flex; gap: 12px; font-size: 12px; }
+        .wf-navbar .btn-cart { background: #ffc107; color: #333; padding: 4px 12px; border-radius: 4px; font-weight: bold; }
+
+        .wf-hero {
+            background: linear-gradient(135deg, #d4a017, #e8b828);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .wf-hero .icon-circle {
+            width: 60px; height: 60px; border-radius: 50%;
+            border: 2px solid #fff; margin: 0 auto 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }
+        .wf-hero h1 { font-size: 22px; margin-bottom: 6px; }
+        .wf-hero p { font-size: 12px; opacity: 0.85; }
+        .wf-hero .hero-row { display: flex; justify-content: center; gap: 15px; margin-top: 10px; font-size: 11px; }
+        .wf-hero .hero-row .badge { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; }
+
+        .wf-filter {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: -15px 20px 20px;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 5;
+        }
+        .wf-filter .filter-box {
+            flex: 1;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 8px;
+            font-size: 11px;
+            color: #888;
+            background: #f9f9f9;
+        }
+        .wf-filter .filter-btn {
+            background: #333;
+            color: #ffc107;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .wf-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 0 20px 20px;
+        }
+        .wf-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .wf-card .card-img {
+            height: 100px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #bbb;
+            font-size: 11px;
+        }
+        .wf-card .card-badges {
+            position: absolute;
+            top: 5px; left: 5px;
+            display: flex;
+            gap: 3px;
+        }
+        .wf-card .card-badges span {
+            font-size: 8px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .wf-card .badge-a { background: #28a745; color: #fff; }
+        .wf-card .badge-b { background: #007bff; color: #fff; }
+        .wf-card .badge-c { background: #ffc107; color: #333; }
+        .wf-card .badge-suv { background: #ff9800; color: #fff; }
+        .wf-card .card-brand {
+            position: absolute;
+            top: 5px; right: 5px;
+            font-size: 8px;
+            background: rgba(255,255,255,0.9);
+            padding: 2px 5px;
+            border-radius: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        .wf-card .card-img { position: relative; }
+        .wf-card .card-body { padding: 8px; }
+        .wf-card .card-name { font-size: 11px; font-weight: bold; color: #333; margin-bottom: 3px; }
+        .wf-card .card-desc { font-size: 9px; color: #888; margin-bottom: 6px; }
+        .wf-card .card-price { font-size: 12px; font-weight: bold; color: #dc3545; margin-bottom: 6px; }
+        .wf-card .card-actions { display: flex; gap: 4px; }
+        .wf-card .btn-detail {
+            flex: 1;
+            background: #333;
+            color: #ffc107;
+            border: none;
+            border-radius: 4px;
+            padding: 4px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+        .wf-card .btn-cart {
+            width: 24px; height: 24px;
+            background: #ffc107;
+            border: none;
+            border-radius: 4px;
+            font-size: 10px;
+        }
+
+        .wf-footer {
+            background: #2c2c2c;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            font-size: 10px;
+        }
+        .wf-footer .social { margin-top: 5px; font-size: 12px; }
+
+        /* LOGIN PAGE */
+        .wf-login-page {
+            background: linear-gradient(135deg, #0f0f0f, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            padding: 30px;
+        }
+        .wf-login-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .wf-login-hero {
+            background: linear-gradient(135deg, #d4a017, #e8b828);
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            flex: 0 0 45%;
+        }
+        .wf-login-hero .key-icon { font-size: 30px; margin-bottom: 10px; }
+        .wf-login-hero h2 { font-size: 16px; margin-bottom: 5px; }
+        .wf-login-hero p { font-size: 10px; opacity: 0.85; margin-bottom: 10px; }
+        .wf-login-hero ul { list-style: none; text-align: left; font-size: 9px; }
+        .wf-login-hero ul li { padding: 3px 0; }
+        .wf-login-form {
+            padding: 30px 25px;
+            flex: 1;
+        }
+        .wf-login-form h3 { font-size: 16px; color: #333; margin-bottom: 3px; }
+        .wf-login-form .subtitle { font-size: 10px; color: #888; margin-bottom: 20px; }
+        .wf-input {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 11px;
+            width: 100%;
+            margin-bottom: 12px;
+            background: #f9f9f9;
+            color: #999;
+        }
+        .wf-btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .wf-divider { text-align: center; font-size: 9px; color: #aaa; margin: 10px 0; }
+        .wf-link { text-align: center; font-size: 11px; color: #888; }
+        .wf-link a { color: #ff9800; font-weight: bold; text-decoration: none; }
+
+        /* PROFILE PAGE */
+        .wf-profile-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+        }
+        .wf-profile-hero h2 { font-size: 18px; }
+        .wf-profile-hero p { font-size: 11px; opacity: 0.6; }
+        .wf-profile-body {
+            background: #f4f6f9;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .wf-sidebar {
+            flex: 0 0 28%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .wf-sidebar .avatar-section {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            padding: 20px;
+            text-align: center;
+        }
+        .wf-sidebar .avatar-circle {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #fff; margin: 0 auto 8px;
+            border: 2px solid #fff;
+        }
+        .wf-sidebar .avatar-name { font-size: 12px; font-weight: bold; color: #333; }
+        .wf-sidebar .vip-badge { font-size: 8px; background: rgba(0,0,0,0.1); padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 4px; }
+        .wf-sidebar .menu { padding: 12px; }
+        .wf-sidebar .menu-item {
+            padding: 8px 10px;
+            font-size: 10px;
+            color: #555;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+        .wf-sidebar .menu-item.active { background: linear-gradient(135deg, #ffc107, #ff9800); color: #333; font-weight: bold; }
+        .wf-form-card {
+            flex: 1;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .wf-form-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 12px 20px;
+        }
+        .wf-form-header h4 { font-size: 13px; }
+        .wf-form-header p { font-size: 10px; opacity: 0.6; }
+        .wf-form-body { padding: 20px; }
+        .wf-form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .wf-form-field { flex: 1; }
+        .wf-form-field label { font-size: 9px; color: #888; display: block; margin-bottom: 3px; }
+        .wf-form-field .wf-input { margin-bottom: 0; }
+
+        /* CART PAGE */
+        .wf-cart-hero {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+        }
+        .wf-cart-hero h2 { font-size: 18px; }
+        .wf-cart-body {
+            background: #f4f6f9;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .wf-cart-items {
+            flex: 1;
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .wf-cart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .wf-cart-item .item-img { width: 50px; height: 40px; background: #f0f0f0; border-radius: 6px; }
+        .wf-cart-item .item-info { flex: 1; }
+        .wf-cart-item .item-name { font-size: 11px; font-weight: bold; }
+        .wf-cart-item .item-price { font-size: 10px; color: #dc3545; }
+        .wf-cart-item .item-qty { display: flex; gap: 5px; align-items: center; }
+        .wf-cart-item .qty-btn { width: 20px; height: 20px; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; text-align: center; font-size: 12px; line-height: 20px; }
+        .wf-cart-item .remove-btn { font-size: 14px; color: #ccc; cursor: pointer; }
+        .wf-summary {
+            flex: 0 0 28%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .wf-summary h4 { font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+        .wf-summary .summary-row { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
+        .wf-summary .summary-row.total { font-weight: bold; font-size: 13px; color: #dc3545; border-top: 1px solid #eee; padding-top: 8px; }
+        .wf-summary .btn-checkout { width: 100%; background: #ffc107; border: none; border-radius: 6px; padding: 10px; font-size: 12px; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- HOME PAGE WIREFRAME -->
+<div class="wireframe-page">
+    <div class="wireframe-label">Figure 5.2: Home Page Wireframe (Medium Fidelity)</div>
+    <div class="wf-navbar">
+        <div class="logo">🚗 VCA</div>
+        <div class="nav-links">
+            <span class="active">Trang chủ</span>
+            <span>Liên hệ</span>
+        </div>
+        <div class="nav-right">
+            <span>Đăng nhập</span>
+            <span>Đăng ký</span>
+            <span class="btn-cart">🛒 Giỏ hàng (0)</span>
+        </div>
+    </div>
+    <div class="wf-hero">
+        <div class="icon-circle">🚗</div>
+        <h1>VCA - VanChuongAuto</h1>
+        <p>Trải nghiệm mua sắm ô tô trực tuyến dễ dàng, nhanh chóng và đáng tin cậy.</p>
+        <div class="hero-row">
+            <span class="badge">27 Mẫu xe</span>
+            <span class="badge">10 Hãng xe</span>
+            <span class="badge">4 Hạng xe</span>
+        </div>
+    </div>
+    <div class="wf-filter">
+        <div class="filter-box">▼ Hạng xe</div>
+        <div class="filter-box">▼ Hãng xe</div>
+        <div class="filter-box">▼ Mức giá</div>
+        <div class="filter-btn">↻ Đặt lại</div>
+    </div>
+    <div class="wf-grid">
+        <div class="wf-card">
+            <div class="card-img">
+                <div class="card-badges"><span class="badge-a">Hạng A</span></div>
+                <span class="card-brand">Suzuki</span>
+                [Hình ảnh xe]
+            </div>
+            <div class="card-body">
+                <div class="card-name">Suzuki Wagon</div>
+                <div class="card-desc">Xe đô thị nhỏ gọn, tiết kiệm nhiên liệu</div>
+                <div class="card-price">420.000.000₫</div>
+                <div class="card-actions">
+                    <div class="btn-detail">👁 Chi tiết</div>
+                    <div class="btn-cart">🛒</div>
+                </div>
+            </div>
+        </div>
+        <div class="wf-card">
+            <div class="card-img">
+                <div class="card-badges"><span class="badge-a">Hạng A</span></div>
+                <span class="card-brand">Kia</span>
+                [Hình ảnh xe]
+            </div>
+            <div class="card-body">
+                <div class="card-name">Kia Morning</div>
+                <div class="card-desc">Hatchback hạng A phổ biến, dễ lái</div>
+                <div class="card-price">399.000.000₫</div>
+                <div class="card-actions">
+                    <div class="btn-detail">👁 Chi tiết</div>
+                    <div class="btn-cart">🛒</div>
+                </div>
+            </div>
+        </div>
+        <div class="wf-card">
+            <div class="card-img">
+                <div class="card-badges"><span class="badge-c">Hạng C</span></div>
+                <span class="card-brand">Mercedes</span>
+                [Hình ảnh xe]
+            </div>
+            <div class="card-body">
+                <div class="card-name">Mercedes C-Class</div>
+                <div class="card-desc">Sang trọng, đẳng cấp, tiết kiệm</div>
+                <div class="card-price">1.500.000.000₫</div>
+                <div class="card-actions">
+                    <div class="btn-detail">👁 Chi tiết</div>
+                    <div class="btn-cart">🛒</div>
+                </div>
+            </div>
+        </div>
+        <div class="wf-card">
+            <div class="card-img">
+                <div class="card-badges"><span class="badge-suv">SUV</span></div>
+                <span class="card-brand">Ford</span>
+                [Hình ảnh xe]
+            </div>
+            <div class="card-body">
+                <div class="card-name">Ford Ranger</div>
+                <div class="card-desc">Bán tải mạnh mẽ, đa dụng, bền bỉ</div>
+                <div class="card-price">680.000.000₫</div>
+                <div class="card-actions">
+                    <div class="btn-detail">👁 Chi tiết</div>
+                    <div class="btn-cart">🛒</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="wf-footer">
+        <div>🚗 Showroom VCA - VanChuongAuto</div>
+        <div>📍 Công viên phần mềm Quang Trung, Q.12, TP.HCM | 📞 1900.8386</div>
+        <div class="social">📘 📸 📺 🎵 Zalo</div>
+        <div style="margin-top:5px; opacity:0.5;">© 2024 VCA - VanChuongAuto</div>
+    </div>
+</div>
+
+<!-- LOGIN PAGE WIREFRAME -->
+<div class="wireframe-page">
+    <div class="wireframe-label">Figure 5.3: Login Page Wireframe (Medium Fidelity)</div>
+    <div class="wf-login-page">
+        <div class="wf-login-card">
+            <div class="wf-login-hero">
+                <div class="key-icon">🔑</div>
+                <h2>Đăng Nhập VCA</h2>
+                <p>Truy cập tài khoản để quản lý đơn hàng</p>
+                <ul>
+                    <li>🔒 Bảo mật thông tin tuyệt đối</li>
+                    <li>⏰ Đăng nhập nhanh chóng</li>
+                    <li>🎁 Nhận ưu đãi thành viên VIP</li>
+                    <li>📞 Hỗ trợ khách hàng 24/7</li>
+                </ul>
+            </div>
+            <div class="wf-login-form">
+                <h3>Chào Mừng Trở Lại!</h3>
+                <div class="subtitle">Nhập thông tin để đăng nhập</div>
+                <div class="wf-input">📞 Số điện thoại</div>
+                <div class="wf-input">🔒 Mật khẩu</div>
+                <div class="wf-btn-login">→ Đăng Nhập</div>
+                <div class="wf-divider">── HOẶC ──</div>
+                <div class="wf-link">Chưa có tài khoản? <a href="#">Đăng ký ngay</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTER PAGE WIREFRAME -->
+<div class="wireframe-page">
+    <div class="wireframe-label">Figure 5.4: Register Page Wireframe (Medium Fidelity)</div>
+    <div class="wf-login-page">
+        <div class="wf-login-card">
+            <div class="wf-login-hero">
+                <div class="key-icon">🚗</div>
+                <h2>Chào Mừng Đến Với VCA</h2>
+                <p>Đăng ký để trải nghiệm mua xe online</p>
+                <ul>
+                    <li>✅ Đặt xe trực tuyến 24/7</li>
+                    <li>✅ Theo dõi đơn hàng dễ dàng</li>
+                    <li>✅ Ưu đãi thành viên VIP</li>
+                    <li>✅ Hỗ trợ tư vấn miễn phí</li>
+                </ul>
+            </div>
+            <div class="wf-login-form">
+                <h3>Tạo Tài Khoản</h3>
+                <div class="subtitle">Điền thông tin bên dưới để bắt đầu</div>
+                <div class="wf-input">👤 Họ và tên</div>
+                <div class="wf-input">📞 Số điện thoại</div>
+                <div class="wf-input">🔒 Mật khẩu (tối thiểu 6 ký tự)</div>
+                <div style="height:3px; background:#eee; border-radius:2px; margin-bottom:4px;"><div style="width:60%; height:100%; background:#ffc107; border-radius:2px;"></div></div>
+                <div style="font-size:9px; color:#888; text-align:right; margin-bottom:10px;">Trung bình</div>
+                <div class="wf-input">🔒 Xác nhận mật khẩu</div>
+                <div class="wf-btn-login">→ Đăng Ký</div>
+                <div class="wf-divider">── HOẶC ──</div>
+                <div class="wf-link">Đã có tài khoản? <a href="#">Đăng nhập ngay</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PROFILE PAGE WIREFRAME -->
+<div class="wireframe-page">
+    <div class="wireframe-label">Figure 5.5: Profile Page Wireframe (Medium Fidelity)</div>
+    <div class="wf-navbar">
+        <div class="logo">🚗 VCA</div>
+        <div class="nav-links"><span>Trang chủ</span><span>Liên hệ</span></div>
+        <div class="nav-right"><span>👤 Chào, Nguyen Van A</span><span class="btn-cart">🛒 (0)</span></div>
+    </div>
+    <div class="wf-profile-hero">
+        <h2>📋 Hồ Sơ Cá Nhân</h2>
+        <p>Quản lý thông tin tài khoản của bạn</p>
+    </div>
+    <div class="wf-profile-body">
+        <div class="wf-sidebar">
+            <div class="avatar-section">
+                <div class="avatar-circle"></div>
+                <div class="avatar-name">Nguyen Van A</div>
+                <div class="vip-badge">👑 Thành viên VIP</div>
+            </div>
+            <div class="menu">
+                <div class="menu-item active">📋 Thông tin cá nhân</div>
+                <div class="menu-item">📦 Lịch sử đơn hàng</div>
+                <div class="menu-item">🔑 Đổi mật khẩu</div>
+            </div>
+            <div style="padding:0 12px 12px;">
+                <div style="border:1px solid #dc3545; color:#dc3545; border-radius:6px; padding:8px; font-size:10px; text-align:center;">→ Đăng xuất</div>
+            </div>
+        </div>
+        <div class="wf-form-card">
+            <div class="wf-form-header">
+                <h4>✏️ Cập nhật thông tin</h4>
+                <p>Điền đầy đủ thông tin để nhận xe nhanh chóng</p>
+            </div>
+            <div class="wf-form-body">
+                <div class="wf-form-row">
+                    <div class="wf-form-field"><label>Họ và tên</label><div class="wf-input">Nguyen Van A</div></div>
+                    <div class="wf-form-field"><label>Số điện thoại</label><div class="wf-input" style="background:#f0f0f0;color:#888;">0933946642</div></div>
+                </div>
+                <div class="wf-form-row">
+                    <div class="wf-form-field"><label>Email</label><div class="wf-input">example@email.com</div></div>
+                </div>
+                <div class="wf-form-row">
+                    <div class="wf-form-field"><label>Tỉnh / Thành phố</label><div class="wf-input">▼ TP. Hồ Chí Minh</div></div>
+                </div>
+                <div class="wf-form-row">
+                    <div class="wf-form-field"><label>Quận / Huyện</label><div class="wf-input">▼ Quận 12</div></div>
+                </div>
+                <div class="wf-form-row">
+                    <div class="wf-form-field"><label>Phường / Xã</label><div class="wf-input">▼ Phường Tân Chánh Hiệp</div></div>
+                </div>
+                <div class="wf-form-row">
+                    <div class="wf-form-field"><label>Địa chỉ nhận xe</label><div class="wf-input" style="height:50px;">123 Đường Tô Ký...</div></div>
+                </div>
+                <div style="margin-top:10px;">
+                    <div class="wf-btn-login" style="width:auto; display:inline-block; padding:10px 30px;">💾 Lưu thay đổi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART PAGE WIREFRAME -->
+<div class="wireframe-page">
+    <div class="wireframe-label">Figure 5.6: Cart Page Wireframe (Medium Fidelity)</div>
+    <div class="wf-navbar">
+        <div class="logo">🚗 VCA</div>
+        <div class="nav-links"><span>Trang chủ</span><span>Liên hệ</span></div>
+        <div class="nav-right"><span>👤 Chào, Nguyen Van A</span><span class="btn-cart">🛒 (2)</span></div>
+    </div>
+    <div class="wf-cart-hero">
+        <h2>🛒 Giỏ Hàng Của Bạn</h2>
+    </div>
+    <div class="wf-cart-body">
+        <div class="wf-cart-items">
+            <div class="wf-cart-item">
+                <div class="item-img"></div>
+                <div class="item-info">
+                    <div class="item-name">Kia Morning</div>
+                    <div class="item-price">399.000.000₫</div>
+                </div>
+                <div class="item-qty">
+                    <div class="qty-btn">-</div>
+                    <span style="font-size:12px;">1</span>
+                    <div class="qty-btn">+</div>
+                </div>
+                <div style="font-size:11px; font-weight:bold; min-width:120px; text-align:right;">399.000.000₫</div>
+                <div class="remove-btn">✕</div>
+            </div>
+            <div class="wf-cart-item">
+                <div class="item-img"></div>
+                <div class="item-info">
+                    <div class="item-name">Toyota Vios</div>
+                    <div class="item-price">560.000.000₫</div>
+                </div>
+                <div class="item-qty">
+                    <div class="qty-btn">-</div>
+                    <span style="font-size:12px;">1</span>
+                    <div class="qty-btn">+</div>
+                </div>
+                <div style="font-size:11px; font-weight:bold; min-width:120px; text-align:right;">560.000.000₫</div>
+                <div class="remove-btn">✕</div>
+            </div>
+            <div style="text-align:center; padding:15px; color:#999; font-size:11px;">
+                <a href="#" style="color:#ff9800; text-decoration:none;">← Tiếp tục mua sắm</a>
+            </div>
+        </div>
+        <div class="wf-summary">
+            <h4>📋 Tóm tắt đơn hàng</h4>
+            <div class="summary-row"><span>Tạm tính:</span><span>959.000.000₫</span></div>
+            <div class="summary-row"><span>Thuế VAT (10%):</span><span>95.900.000₫</span></div>
+            <div class="summary-row"><span>Phí giao hàng:</span><span style="color:#28a745;">Miễn phí</span></div>
+            <div class="summary-row total"><span>Tổng cộng:</span><span>1.054.900.000₫</span></div>
+            <div class="btn-checkout">💳 Thanh toán</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
